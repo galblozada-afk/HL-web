@@ -5,11 +5,46 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="HL Producciones convierte lo que sucede en vivo en historias que permanecen." />
     <title>HL Producciones — En vivo se queda</title>
+    <link rel="canonical" href="https://hl-web-t8uk.onrender.com/hl-home.html" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#090a0d" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HL Producciones" />
+    <meta property="og:title" content="HL Producciones — En vivo se queda" />
+    <meta property="og:description" content="Producciones en vivo, noticias y experiencias que se quedan contigo." />
+    <meta property="og:url" content="https://hl-web-t8uk.onrender.com/hl-home.html" />
+    <meta property="og:image" content="https://hl-web-t8uk.onrender.com/assets/urinetown-creador-thumb.jpg" />
+    <meta property="og:image:alt" content="El creador de Urinetown durante su visita a la obra" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="HL Producciones — En vivo se queda" />
+    <meta name="twitter:description" content="Producciones en vivo, noticias y experiencias que se quedan contigo." />
+    <meta name="twitter:image" content="https://hl-web-t8uk.onrender.com/assets/urinetown-creador-thumb.jpg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "HL Producciones — En vivo se queda",
+        "description": "Producciones en vivo, noticias y experiencias que se quedan contigo.",
+        "url": "https://hl-web-t8uk.onrender.com/hl-home.html",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "HL Producciones",
+          "url": "https://hl-web-t8uk.onrender.com/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "HL Producciones",
+          "url": "https://hl-web-t8uk.onrender.com/",
+          "sameAs": ["https://www.instagram.com/hl.producciones/"]
+        }
+      }
+    </script>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=League+Spartan:wght@600;700;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="hl-home.css?v=20261030-audience-1" />
+    <link rel="stylesheet" href="hl-home.css?v=20261130-red-1" />
+    <link rel="stylesheet" href="footer.css?v=20261130-shared-2" />
   </head>
   <body>
     <main class="hl-home" id="inicio">
@@ -35,11 +70,14 @@
 
       <header class="hl-home-header">
         <a class="hl-home-brand" href="index.html" aria-label="Volver a la página actual de HL Producciones"><img src="assets/hl-producciones-logo.png" alt="HL Producciones" /></a>
-        <nav aria-label="Navegación de HL Producciones">
+        <button class="hl-home-menu-toggle" type="button" aria-expanded="false" aria-controls="hl-home-main-nav">
+          <span>Menú</span><b aria-hidden="true"></b>
+        </button>
+        <nav id="hl-home-main-nav" aria-label="Navegación de HL Producciones">
           <a href="index.html#inicio">Inicio</a>
-          <a href="index.html?nav=20261027#inicio">Servicios</a>
-          <a href="index.html#trabajo">Noticias</a>
-          <a href="index.html#manifiesto">Blog</a>
+          <a href="index.html#servicios">Servicios</a>
+          <a href="#noticias">Noticias</a>
+          <a href="index.html#contacto">Contacto</a>
         </nav>
       </header>
 
@@ -58,18 +96,38 @@
       <div class="hl-home-intro-grid">
         <div class="hl-home-intro-copy">
           <p id="hl-home-intro-title">Obras para reír, emocionarse, cantar y salir con ganas de contarlo. Descubre las producciones que convierten una noche cualquiera en una experiencia que se queda contigo.</p>
-          <a class="hl-home-outline-link" href="#trabajo">Conoce nuestras obras <span aria-hidden="true">↗</span></a>
+          <a class="hl-home-outline-link" href="#trabajo">Conoce nuestras obras</a>
         </div>
-      </div>
-      <div class="hl-home-metrics" aria-label="Experiencia de HL Producciones">
-        <div><strong>360°</strong><span>Una visión integral para que cada detalle conecte</span></div>
-        <div><strong>+8</strong><span>Años creando producciones que se quedan</span></div>
-        <div><strong>1 equipo</strong><span>Creatividad, producción y contenido en un mismo lugar</span></div>
       </div>
     </section>
 
+    <section class="hl-home-news hl-home-section" id="noticias" aria-labelledby="hl-home-news-title">
+      <div class="hl-home-news-heading hl-home-reveal">
+        <div>
+          <div class="hl-home-section-kicker">LO ÚLTIMO</div>
+          <h2 id="hl-home-news-title">Lo que está<br /><em>pasando</em></h2>
+        </div>
+        <p>Noticias, estrenos y momentos de las producciones que siguen haciendo ruido fuera del escenario.</p>
+      </div>
+      <div class="hl-home-news-grid">
+        <a class="hl-home-news-card hl-home-news-card--featured hl-home-reveal" href="https://www.ticketmaster.com.mx/urinetown-boletos/artist/865156" target="_blank" rel="noopener noreferrer">
+          <img src="assets/urinetown-creador-thumb.jpg" alt="Greg Kotis, creador de Urinetown, durante su visita a la obra" loading="lazy" />
+          <div class="hl-home-news-card-copy"><span>DETRÁS DE ESCENA</span><strong>Un acercamiento con el creador de Urinetown.</strong><small>Conoce Urinetown ↗</small></div>
+        </a>
+        <a class="hl-home-news-card hl-home-reveal" href="#trabajo">
+          <img src="assets/poster-luciernagas-cierre-temporada.jpg" alt="La extraña desaparición de las luciérnagas en función sold out" loading="lazy" />
+          <div class="hl-home-news-card-copy"><span>ÚLTIMAS FUNCIONES</span><strong>Cierre de temporada: últimas funciones de La extraña desaparición de las luciérnagas.</strong><small>Reserva tus boletos ↗</small></div>
+        </a>
+        <a class="hl-home-news-card hl-home-reveal" href="https://waccess.net/evento/buenas-tardes-noches-ya-ciudad-de-mexico-2026-11-21" target="_blank" rel="noopener noreferrer">
+          <img src="assets/poster-buenas-tardes-nueva-temporada.jpg" alt="Buenas tardes, noches ya estrena nueva temporada en Teatro Lola Cueto, Coyoacán" loading="lazy" />
+          <div class="hl-home-news-card-copy"><span>EN ESCENA</span><strong>Buenas tardes, noches ya estrena nueva temporada en Teatro Lola Cueto en Coyoacán.</strong><small>Ver funciones ↗</small></div>
+        </a>
+      </div>
+      <a class="hl-home-news-instagram" href="https://www.instagram.com/hl.producciones/" target="_blank" rel="noopener noreferrer">Sigue el detrás de escena en Instagram <span class="hl-home-news-instagram-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r=".9" fill="currentColor" stroke="none"></circle></svg></span></a>
+    </section>
+
     <section class="hl-home-work hl-home-section" id="trabajo" aria-labelledby="hl-home-work-title">
-      <div class="hl-home-work-heading">
+      <div class="hl-home-work-heading hl-home-reveal">
         <div>
           <div class="hl-home-section-kicker">EN ESCENA</div>
           <h2 id="hl-home-work-title">Momentos que<br /><em>se quedan</em></h2>
@@ -77,62 +135,97 @@
         <p>Producciones en vivo, contenidos y experiencias que siguen hablando mucho después de que baja el telón.</p>
       </div>
       <div class="hl-home-work-grid">
-        <a class="hl-home-project hl-home-project--wide hl-home-reveal" href="index.html#trabajo">
-          <img src="assets/poster-ig_luciernagas_desaparicion_hl_video.jpg" alt="La extraña desaparición de las luciérnagas" loading="lazy" />
-          <span>Teatro / CDMX</span><strong>La extraña desaparición de las luciérnagas</strong>
+        <a class="hl-home-project hl-home-project--wide hl-home-project--featured hl-home-reveal" href="https://www.ticketmaster.com.mx/urinetown-boletos/artist/865156" target="_blank" rel="noopener noreferrer">
+          <img src="assets/poster-urinetown-oficial.jpg" alt="Urinetown, el musical" loading="lazy" />
+          <strong>Urinetown</strong>
         </a>
         <a class="hl-home-project hl-home-reveal" href="index.html#trabajo">
-          <img src="assets/poster-ig_hl_producciones_bigband_hl_001_video.jpg" alt="Big Band Blue Catz en vivo" loading="lazy" />
-          <span>Live / Música</span><strong>Big Band Blue Catz</strong>
+          <img src="assets/poster-luciernagas-oficial.jpg" alt="La extraña desaparición de las luciérnagas" loading="lazy" />
+          <strong>La extraña desaparición de las luciérnagas</strong>
         </a>
         <a class="hl-home-project hl-home-reveal" href="index.html#trabajo">
-          <img src="assets/poster-ig_lovesick_cdmx_hl_001_video.jpg" alt="LoveSick en Ciudad de México" loading="lazy" />
-          <span>Contenido / CDMX</span><strong>LoveSick</strong>
+          <img src="assets/poster-blue-band-sin-fecha.png" alt="Big Band Blue Catz &amp; Friends" loading="lazy" />
+          <strong>Big Band Blue Catz</strong>
+        </a>
+        <a class="hl-home-project hl-home-reveal" href="index.html#trabajo">
+          <img src="assets/poster-lovesick-oficial.jpg" alt="LoveSick" loading="lazy" />
+          <strong>LoveSick</strong>
+        </a>
+        <a class="hl-home-project hl-home-reveal" href="index.html#trabajo">
+          <img src="assets/poster-buenas-tardes-oficial.jpg" alt="Buenas tardes, noches ya" loading="lazy" />
+          <strong>Buenas tardes, noches ya</strong>
+        </a>
+        <a class="hl-home-project hl-home-reveal" href="index.html#trabajo">
+          <img src="assets/poster-hectorazo-oficial.jpg" alt="HectorAzzo y PaolinHo" loading="lazy" />
+          <strong>HectorAzzo y PaolinHo</strong>
         </a>
       </div>
-      <a class="hl-home-text-link" href="index.html#trabajo">Ver todos los proyectos <span aria-hidden="true">↗</span></a>
+      <a class="hl-home-text-link" href="index.html#trabajo">Ver todos los proyectos</a>
     </section>
 
-    <section class="hl-home-services hl-home-section" id="servicios" aria-labelledby="hl-home-services-title">
-      <div class="hl-home-services-heading">
-        <div class="hl-home-section-kicker">LO QUE HACEMOS</div>
-        <h2 id="hl-home-services-title">Una idea.<br /><em>Muchas formas de vivirla.</em></h2>
+    <section class="hl-home-closing hl-home-section hl-home-reveal" id="cierre" aria-labelledby="hl-home-closing-title">
+      <div class="hl-home-closing-heading">
+        <img class="hl-home-closing-logo" src="assets/hl-producciones-logo.png" alt="HL Producciones" />
+        <h2 id="hl-home-closing-title">Lo que hacemos<br /><em>se queda contigo</em></h2>
       </div>
-      <div class="hl-home-service-list">
-        <a href="index.html?nav=20261027#servicios" class="hl-home-service hl-home-reveal"><span>01</span><img src="assets/creative-direction-icon.png" alt="" aria-hidden="true" /><div><h3>Dirección creativa</h3><p>Concepto, tono y universo visual para darle una voz propia a tu idea.</p></div><b aria-hidden="true">↗</b></a>
-        <a href="index.html?nav=20261027#servicios" class="hl-home-service hl-home-reveal"><span>02</span><img src="assets/corporate-show-icon-white-heads.png" alt="" aria-hidden="true" /><div><h3>Producción para cualquier escala</h3><p>Del evento corporativo al show de gran formato, cuidamos cada etapa.</p></div><b aria-hidden="true">↗</b></a>
-        <a href="index.html?nav=20261027#servicios" class="hl-home-service hl-home-reveal"><span>03</span><img src="assets/live-experiences-icon-white.png" alt="" aria-hidden="true" /><div><h3>Experiencias en vivo</h3><p>Escena, visuales y cobertura para que el momento se sienta completo.</p></div><b aria-hidden="true">↗</b></a>
-        <a href="index.html?nav=20261027#servicios" class="hl-home-service hl-home-reveal"><span>04</span><img src="assets/content-brand-icon-generated.png" alt="" aria-hidden="true" /><div><h3>Contenido de marca</h3><p>Convertimos lo que sucede en piezas que siguen conectando después.</p></div><b aria-hidden="true">↗</b></a>
+      <div class="hl-home-closing-marquee" aria-label="Galería de imágenes de HL Producciones">
+        <div class="hl-home-closing-track">
+          <img class="hl-home-closing-image" src="assets/hl-cierre-1.jpg" alt="Producción teatral de HL Producciones frente al público" />
+          <img class="hl-home-closing-image" src="assets/hl-cierre-2.jpg" alt="Equipo de artistas en escena" />
+          <img class="hl-home-closing-image" src="assets/hl-cierre-3.jpg" alt="Producción teatral y audiovisual de HL Producciones" />
+          <img class="hl-home-closing-image" src="assets/hl-cierre-4.jpg" alt="Experiencia escénica diseñada para cada audiencia" />
+          <img class="hl-home-closing-image" src="assets/hl-cierre-5.jpg" alt="Gestión cultural y producción artística" />
+          <img class="hl-home-closing-image" src="assets/hl-cierre-6.jpg" alt="Espectáculo teatral entre bastidores" />
+          <img class="hl-home-closing-image" src="assets/hl-cierre-7.jpg" alt="Producción audiovisual para eventos" />
+          <img class="hl-home-closing-image" src="assets/hl-cierre-1.jpg" alt="" aria-hidden="true" />
+          <img class="hl-home-closing-image" src="assets/hl-cierre-2.jpg" alt="" aria-hidden="true" />
+          <img class="hl-home-closing-image" src="assets/hl-cierre-3.jpg" alt="" aria-hidden="true" />
+          <img class="hl-home-closing-image" src="assets/hl-cierre-4.jpg" alt="" aria-hidden="true" />
+          <img class="hl-home-closing-image" src="assets/hl-cierre-5.jpg" alt="" aria-hidden="true" />
+          <img class="hl-home-closing-image" src="assets/hl-cierre-6.jpg" alt="" aria-hidden="true" />
+          <img class="hl-home-closing-image" src="assets/hl-cierre-7.jpg" alt="" aria-hidden="true" />
+        </div>
       </div>
     </section>
 
-    <section class="hl-home-process hl-home-section" id="proceso" aria-labelledby="hl-home-process-title">
-      <div class="hl-home-section-kicker">CÓMO LO HACEMOS</div>
-      <h2 id="hl-home-process-title">Del concepto<br /><em>a lo que se siente</em></h2>
-      <ol class="hl-home-process-list">
-        <li><span>01</span><h3>Entendemos</h3><p>Escuchamos qué quieres provocar y para quién tiene que suceder.</p></li>
-        <li><span>02</span><h3>Diseñamos</h3><p>Construimos la idea, el lenguaje y la experiencia que la vuelve memorable.</p></li>
-        <li><span>03</span><h3>Producimos</h3><p>Coordinamos personas, escena y contenido para que todo ocurra con claridad.</p></li>
-      </ol>
-    </section>
+    <div class="hl-home-lightbox" data-lightbox hidden role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+      <button class="hl-home-lightbox-close" type="button" data-lightbox-close aria-label="Cerrar imagen">×</button>
+      <img class="hl-home-lightbox-image" data-lightbox-image alt="" />
+    </div>
 
-    <section class="hl-home-contact-section" id="contacto" aria-labelledby="hl-home-contact-title">
-      <div class="hl-home-contact-art"><span>HL / 003</span><strong>Hagamos<br /><em>que pase</em></strong></div>
-      <div class="hl-home-contact-copy"><div class="hl-home-section-kicker">HABLEMOS DE TU PROYECTO</div><h2 id="hl-home-contact-title">La próxima experiencia puede empezar aquí</h2><p>Cuéntanos qué quieres crear y armemos juntos la producción que tu público va a recordar.</p><a class="hl-home-button" href="mailto:hl.producciones@hotmail.com">Escríbenos <span aria-hidden="true">↗</span></a></div>
-    </section>
-
-    <footer class="hl-home-footer-new"><img src="assets/hl-producciones-logo.png" alt="HL Producciones" /><p>Producción, escena y contenido para convertir una idea en un momento que la gente recuerda.</p><div><a href="tel:+525611106674">56 1110 6674</a><a href="mailto:hl.producciones@hotmail.com">hl.producciones@hotmail.com</a></div></footer>
-    <script src="hl-home.js?v=20261030-audience-1"></script>
+    <footer class="site-footer hl-shared-footer">
+      <div class="hl-shared-footer-inner">
+        <div class="hl-shared-footer-main">
+          <div class="hl-shared-footer-brand">
+            <a href="hl-home.html#inicio"><img src="assets/hl-producciones-logo.png" alt="HL Producciones" /></a>
+            <h2>Ideas que se ven<br /><em>Historias que se quedan</em></h2>
+            <a class="hl-shared-footer-cta" href="mailto:hl.producciones@hotmail.com"><span aria-hidden="true">↗</span> Cuéntanos tu producción</a>
+          </div>
+          <nav class="hl-shared-footer-column" aria-label="Secciones del sitio">
+            <h3>SECCIONES</h3>
+            <a href="index.html#inicio">Inicio</a>
+            <a href="#noticias">Noticias</a>
+            <a href="#trabajo">Obras</a>
+          </nav>
+          <div class="hl-shared-footer-column">
+            <h3>CONÉCTATE</h3>
+            <a href="https://www.instagram.com/hl.producciones/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://wa.me/525611106674" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          </div>
+          <div class="hl-shared-footer-column">
+            <h3>CONTACTO</h3>
+            <a href="mailto:hl.producciones@hotmail.com">hl.producciones@hotmail.com</a>
+            <a href="tel:+525611106674">+52 56 1110 6674</a>
+            <span>Producción desde México</span>
+          </div>
+        </div>
+        <div class="hl-shared-footer-bottom">
+          <span>© <span data-year></span> HL Producciones</span>
+          <a href="#inicio">Volver arriba ↑</a>
+        </div>
+      </div>
+    </footer>
+    <script src="hl-home.js?v=20261130-shared-nav-1"></script>
     <script src="page-transition.js?v=20261027-2"></script>
   </body>
 </html>
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 

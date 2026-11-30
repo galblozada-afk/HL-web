@@ -79,9 +79,11 @@ button { cursor: pointer; }
 .main-nav a::after, .header-cta::after, .text-link::after { content: ""; position: absolute; right: 0; bottom: -.4rem; left: 0; height: 1px; background: var(--ink); transform: scaleX(0); transform-origin: right; transition: transform .3s var(--ease); }
 .main-nav a:hover, .main-nav a:focus-visible { color: var(--blue); }
 .main-nav a:hover::after, .header-cta:hover::after, .text-link:hover::after { transform: scaleX(1); transform-origin: left; }
-.main-nav .main-nav-highlight { display: inline-flex; align-items: center; gap: .35rem; padding: .58rem .85rem; border-radius: 999px; background: var(--blue); color: #fff; transition: transform .25s var(--ease), background .25s ease; }
+.main-nav .main-nav-highlight { display: inline-flex; align-items: center; padding: .58rem .85rem; border-radius: 999px; background: var(--blue); color: #fff; transition: transform .25s var(--ease), background .25s ease; }
+.main-nav .main-nav-highlight.live-link { background: #e81745; color: #fff; }
 .main-nav .main-nav-highlight::after { display: none; }
 .main-nav .main-nav-highlight:hover, .main-nav .main-nav-highlight:focus-visible { background: var(--lime); color: var(--ink); transform: translateY(-2px); }
+.main-nav .main-nav-highlight.live-link:hover, .main-nav .main-nav-highlight.live-link:focus-visible { background: #bd1237; color: #fff; }
 .main-nav .main-nav-highlight span { font-size: .95rem; line-height: 1; }
 .header-cta { justify-self: end; font: 600 .68rem var(--mono); text-transform: uppercase; }
 .header-cta span { display: inline-block; margin-left: .35rem; font-size: 1rem; }
@@ -1985,6 +1987,20 @@ h1 span, h2 em { color: var(--orange); font-style: normal; }
 .stack-card--blue .stack-media img[src*="service-any-scale-concert"] {
   object-position: center top;
   transform: scale(1.01);
+}
+
+/* El acceso a la página roja debe distinguirse siempre del resto del menú. */
+.site-header .main-nav a.main-nav-highlight.live-link,
+.site-header.is-scrolled .main-nav a.main-nav-highlight.live-link {
+  background: #e81745 !important;
+  color: #fff !important;
+}
+.site-header .main-nav a.main-nav-highlight.live-link:hover,
+.site-header .main-nav a.main-nav-highlight.live-link:focus-visible,
+.site-header.is-scrolled .main-nav a.main-nav-highlight.live-link:hover,
+.site-header.is-scrolled .main-nav a.main-nav-highlight.live-link:focus-visible {
+  background: #bd1237 !important;
+  color: #fff !important;
 }
 .stack-card--blue:hover .stack-media img[src*="service-any-scale-concert"] { transform: scale(1.05); }
 

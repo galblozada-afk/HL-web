@@ -1,9 +1,21 @@
 const slides = [...document.querySelectorAll('[data-slide]')];
 const title = document.querySelector('[data-current-title]');
-const introMedia = document.querySelector('.hl-home-intro-media');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let index = 0;
 let timer;
+
+const homeMenuToggle = document.querySelector('.hl-home-menu-toggle');
+const homeNav = document.querySelector('.hl-home-header nav');
+homeMenuToggle?.addEventListener('click', () => {
+  const isOpen = homeNav?.classList.toggle('is-open') ?? false;
+  homeMenuToggle.setAttribute('aria-expanded', String(isOpen));
+});
+homeNav?.querySelectorAll('a').forEach((link) => {
+  link.addEventListener('click', () => {
+    homeNav.classList.remove('is-open');
+    homeMenuToggle?.setAttribute('aria-expanded', 'false');
+  });
+});
 
 function showSlide(next) {
   if (!slides.length) return;
@@ -19,7 +31,7 @@ function showSlide(next) {
   if (index === 0) {
     title.innerHTML = '<img class="hl-home-current-logo" src="assets/urinetown-logo-generated.png" alt="Urinetown, el musical" />';
   } else if (index === 1) {
-    title.innerHTML = '<img class="hl-home-current-logo" src="assets/luciernagas-logo-generated.png" alt="La extraÃ±a desapariciÃ³n de las luciÃ©rnagas" />';
+    title.innerHTML = '<img class="hl-home-current-logo" src="assets/luciernagas-logo-generated.png" alt="La extraña desaparición de las luciérnagas" />';
       } else if (index === 2) {
         title.innerHTML = '<img class="hl-home-current-logo" src="assets/acpt-logo-generated.png" alt="Premios ACPT 2026" />';
       } else if (index === 3) {
@@ -28,17 +40,6 @@ function showSlide(next) {
         title.innerHTML = '<img class="hl-home-current-logo" src="assets/lovesick-logo-generated.png" alt="LoveSick / CDMX" />';
   } else {
     title.textContent = slides[index].dataset.title || '';
-  }
-  if (introMedia) {
-    const introSlide = slides[index].cloneNode(true);
-    introSlide.removeAttribute('data-slide');
-    introSlide.classList.add('is-active');
-    const introVideo = introSlide.querySelector('video');
-    if (introVideo) {
-      introVideo.muted = true;
-      introVideo.play().catch(() => {});
-    }
-    introMedia.replaceChildren(introSlide);
   }
   window.clearTimeout(timer);
     if (!reduceMotion.matches) timer = window.setTimeout(() => showSlide(index + 1), 10000);
@@ -57,7 +58,7 @@ function initNativeScrollScene() {
   const header = hero?.querySelector('.hl-home-header');
   const follow = document.querySelector('.hl-home-follow');
   if (!hero || !stage || !reel || !copy || reduceMotion.matches || hero.dataset.scrollSceneInitialized) return;
- 
+
   hero.dataset.scrollSceneInitialized = 'true';
   const startOffset = hero.offsetTop;
   let frame = 0;
@@ -67,23 +68,28 @@ function initNativeScrollScene() {
     // keeps the animation consistent on short laptops and mobile browsers
     // where the viewport height changes while the browser chrome appears.
     const travel = Math.max(hero.offsetHeight - window.innerHeight, 1);
-    const progress = Math.max(0, Math.min(1, (window.scrollY - startOffset) / travel));
+    const rawProgress = Math.max(0, (window.scrollY - startOffset) / travel);
+    const progress = Math.min(rawProgress, 1);
     const mediaScale = 1 + progress * .04;
-    // Let the card settle slightly lower before the first section begins.
-    const cardProgress = Math.min(progress / .92, 1);
-    const cardDrop = cardProgress * Math.min(window.innerHeight * .30, 280);
+    // As the hero becomes a card, let it settle slightly lower in the viewport.
+    // It reaches its final position before the end of the scene, leaving the
+    // card visually anchored just above the first section.
+    const cardProgress = Math.min(Math.max((progress - .22) / .7, 0), 1);
+    const cardDrop = cardProgress * Math.min(window.innerHeight * .25, 220);
     const copyScale = 1 + progress * .08;
+    const endFade = Math.min(Math.max((progress - .72) / .28, 0), 1);
     reel.style.setProperty('--reveal-progress', progress.toFixed(4));
     reel.style.transform = `translate3d(0, ${cardDrop.toFixed(2)}px, 0) scale(${mediaScale})`;
     copy.style.transform = `translateY(${-progress * 24}px) scale(${copyScale})`;
-    copy.style.opacity = String(1 - progress);
+    copy.style.opacity = String(1 - endFade);
     if (controls) {
       controls.style.transform = `translateX(-50%) translateY(${progress * 8}px)`;
-      controls.style.opacity = String(Math.max(0, 1 - progress * 1.2));
+      controls.style.opacity = String(1 - endFade);
+      controls.style.pointerEvents = endFade > .98 ? 'none' : 'auto';
     }
     if (header) {
       header.style.transform = `translateY(${-progress * 12}px)`;
-      header.style.opacity = String(1 - progress * .5);
+      header.style.opacity = String(1 - endFade);
     }
     if (follow) {
       follow.style.setProperty('--follow-enter', String(progress));
@@ -98,7 +104,7 @@ function initNativeScrollScene() {
 }
 
 function initScrollScene() {
-  initNativeScrollScene();     
+  initNativeScrollScene();
 }
 
 initScrollScene();
@@ -117,3 +123,56 @@ if ('IntersectionObserver' in window && homeRevealItems.length) {
 } else {
   homeRevealItems.forEach((item) => item.classList.add('is-visible'));
 }
+
+const lightbox = document.querySelector('[data-lightbox]');
+const lightboxImage = lightbox?.querySelector('[data-lightbox-image]');
+const lightboxClose = lightbox?.querySelector('[data-lightbox-close]');
+const closingImages = document.querySelectorAll('.hl-home-closing-image:not([aria-hidden="true"])');
+const lightboxBackground = [document.querySelector('main'), document.querySelector('.hl-shared-footer')].filter(Boolean);
+let lightboxTrigger = null;
+
+function closeLightbox() {
+  if (!lightbox) return;
+  lightbox.hidden = true;
+  document.body.classList.remove('is-lightbox-open');
+  lightboxBackground.forEach((element) => { element.inert = false; });
+  lightboxTrigger?.focus();
+  lightboxTrigger = null;
+}
+
+closingImages.forEach((image) => {
+  image.setAttribute('role', 'button');
+  image.setAttribute('tabindex', '0');
+  image.addEventListener('click', () => {
+    if (!lightbox || !lightboxImage) return;
+    lightboxTrigger = image;
+    lightboxImage.src = image.currentSrc || image.src;
+    lightboxImage.alt = image.alt || 'Imagen de HL Producciones';
+    lightbox.hidden = false;
+    document.body.classList.add('is-lightbox-open');
+    lightboxBackground.forEach((element) => { element.inert = true; });
+    lightboxClose?.focus();
+  });
+  image.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      image.click();
+    }
+  });
+});
+
+lightboxClose?.addEventListener('click', closeLightbox);
+lightbox?.addEventListener('click', (event) => {
+  if (event.target === lightbox) closeLightbox();
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && lightbox && !lightbox.hidden) closeLightbox();
+  if (event.key === 'Tab' && lightbox && !lightbox.hidden) {
+    event.preventDefault();
+    lightboxClose?.focus();
+  }
+});
+
+document.querySelectorAll('[data-year]').forEach((year) => {
+  year.textContent = String(new Date().getFullYear());
+});
